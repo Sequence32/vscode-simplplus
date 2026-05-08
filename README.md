@@ -32,6 +32,3 @@ To compile a `.usp` file:
 ## Requirements
 - Windows OS (Required for compiling).
 - Crestron SIMPL+ Compiler must be installed at its default location: `C:\Program Files (x86)\Crestron\Simpl\Spluscc.exe`.
-
-## License
-MIT
