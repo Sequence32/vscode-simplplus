@@ -1,0 +1,137 @@
+{
+  "Module Header": {
+    "prefix": "header",
+    "body": [
+      "//==========================================================================",
+      "//  SIMPL+ Module",
+      "//==========================================================================",
+      "",
+      "#SYMBOL_NAME \"${1:Module Name}\"",
+      "#DEFAULT_VOLATILE",
+      "#ENABLE_STACK_CHECKING",
+      "#ENABLE_TRACE",
+      "",
+      "//==========================================================================",
+      "//  Inputs & Outputs",
+      "//==========================================================================",
+      "DIGITAL_INPUT ${2:diInput1};",
+      "DIGITAL_OUTPUT ${3:doOutput1};",
+      "",
+      "//==========================================================================",
+      "//  Global Variables",
+      "//==========================================================================",
+      "INTEGER ${4:giVar1};",
+      "",
+      "//==========================================================================",
+      "//  Events",
+      "//==========================================================================",
+      "PUSH ${2:diInput1}",
+      "{",
+      "\t${5:// Code goes here}",
+      "}",
+      "",
+      "//==========================================================================",
+      "//  Main",
+      "//==========================================================================",
+      "Function Main()",
+      "{",
+      "\tWaitForInitializationComplete();",
+      "\t${6:// Initialization code goes here}",
+      "}"
+    ],
+    "description": "Standard SIMPL+ module header skeleton"
+  },
+  "Push Event": {
+    "prefix": "push",
+    "body": [
+      "PUSH ${1:signal_name}",
+      "{",
+      "\t${2:// code}",
+      "}"
+    ],
+    "description": "Create a PUSH event"
+  },
+  "Release Event": {
+    "prefix": "release",
+    "body": [
+      "RELEASE ${1:signal_name}",
+      "{",
+      "\t${2:// code}",
+      "}"
+    ],
+    "description": "Create a RELEASE event"
+  },
+  "Change Event": {
+    "prefix": "change",
+    "body": [
+      "CHANGE ${1:signal_name}",
+      "{",
+      "\t${2:// code}",
+      "}"
+    ],
+    "description": "Create a CHANGE event"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if (${1:condition})",
+      "{",
+      "\t${2:// code}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If-Else Statement": {
+    "prefix": "ifelse",
+    "body": [
+      "if (${1:condition})",
+      "{",
+      "\t${2:// code}",
+      "}",
+      "else",
+      "{",
+      "\t${3:// code}",
+      "}"
+    ],
+    "description": "If-Else statement"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while (${1:condition})",
+      "{",
+      "\t${2:// code}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for (${1:i} = ${2:1} to ${3:10})",
+      "{",
+      "\t${4:// code}",
+      "}"
+    ],
+    "description": "For loop"
+  },
+  "Switch Case": {
+    "prefix": "switch",
+    "body": [
+      "switch (${1:variable})",
+      "{",
+      "\tcase (${2:value}):",
+      "\t{",
+      "\t\t${3:// code}",
+      "\t\tbreak;",
+      "\t}",
+      "\tdefault:",
+      "\t{",
+      "\t\t${4:// code}",
+      "\t\tbreak;",
+      "\t}",
+      "}"
+    ],
+    "description": "Switch statement"
+  }
+}

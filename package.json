@@ -1,0 +1,43 @@
+{
+  "name": "simplplus",
+  "displayName": "Crestron SIMPL+",
+  "description": "Language support for Crestron SIMPL+",
+  "version": "1.0.0",
+  "publisher": "antigravity",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "simplplus",
+        "aliases": [
+          "SIMPL+",
+          "simpl+"
+        ],
+        "extensions": [
+          ".usp",
+          ".ush"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "simplplus",
+        "scopeName": "source.simplplus",
+        "path": "./syntaxes/simplplus.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "simplplus",
+        "path": "./snippets/snippets.json"
+      }
+    ]
+  }
+}

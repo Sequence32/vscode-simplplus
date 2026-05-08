@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "SIMPL+",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#compiler-directives"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#datatypes"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#events"
+    },
+    {
+      "include": "#io-declarations"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.simplplus",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.simplplus",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "compiler-directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.simplplus",
+          "match": "(?i)^\\s*(#CATEGORY|#SYMBOL_NAME|#DEFAULT_VOLATILE|#DEFAULT_NONVOLATILE|#ENABLE_STACK_CHECKING|#ENABLE_TRACE|#PRINT_TO_TRACE|#USER_SIMPLSHARP_LIBRARY|#DEFINE_CONSTANT|#HELP_BEGIN|#HELP_END|#HINT|#ENABLE_DYNAMIC|#CRESTRON_LIBRARY|#IF_DEFINED|#IF_NOT_DEFINED|#ELSE|#ENDIF)\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.simplplus",
+          "match": "(?i)\\b(if|else|while|do|until|for|switch|case|default|break|continue|return|goto|terminate|cswitch)\\b"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.simplplus",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.simplplus",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.simplplus",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.simplplus",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "datatypes": {
+      "patterns": [
+        {
+          "name": "storage.type.simplplus",
+          "match": "(?i)\\b(INTEGER|STRING|SIGNED_INTEGER|LONG_INTEGER|SIGNED_LONG_INTEGER|STRUCTURE)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "support.function.simplplus",
+          "match": "(?i)\\b(MakeString|Print|Trace|Len|Mid|Right|Left|Chr|Atoi|AtoL|ItoA|LtoA|Find|ReverseFind|Remove|Gather|GetLastModifiedArrayIndex|GetNumArrayCols|GetNumArrayRows|ClearBuffer|SetString|Delay|PauseAll|ResumeAll|TerminateEvent|GenerateUserNotice|GenerateUserWarning|GenerateUserError|ResizeArray|IsArray|IsSignalDefined|IsSignalDefinedAndHasConnection)\\b"
+        },
+        {
+          "name": "entity.name.function.simplplus",
+          "match": "(?i)\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()"
+        }
+      ]
+    },
+    "events": {
+      "patterns": [
+        {
+          "name": "keyword.control.event.simplplus",
+          "match": "(?i)\\b(PUSH|RELEASE|CHANGE|EVENT)\\b"
+        },
+        {
+          "name": "keyword.control.function-definition.simplplus",
+          "match": "(?i)\\b(Function|Integer_Function|String_Function|Long_Integer_Function|Signed_Integer_Function|Signed_Long_Integer_Function)\\b"
+        }
+      ]
+    },
+    "io-declarations": {
+      "patterns": [
+        {
+          "name": "storage.modifier.simplplus",
+          "match": "(?i)\\b(DIGITAL_INPUT|ANALOG_INPUT|STRING_INPUT|BUFFER_INPUT|DIGITAL_OUTPUT|ANALOG_OUTPUT|STRING_OUTPUT)\\b"
+        }
+      ]
+    }
+  },
+  "scopeName": "source.simplplus"
+}
