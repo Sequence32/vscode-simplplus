@@ -133,5 +133,49 @@
       "}"
     ],
     "description": "Switch statement"
+  },
+  "CSwitch Case": {
+    "prefix": "cswitch",
+    "body": [
+      "cswitch (${1:variable})",
+      "{",
+      "\tcase (${2:value}):",
+      "\t{",
+      "\t\t${3:// code}",
+      "\t\tbreak;",
+      "\t}",
+      "\tdefault:",
+      "\t{",
+      "\t\t${4:// code}",
+      "\t\tbreak;",
+      "\t}",
+      "}"
+    ],
+    "description": "CSwitch statement"
+  },
+  "Trace": {
+    "prefix": "trace",
+    "body": [
+      "Trace(\"${1:Message: %s}\", ${2:variable});"
+    ],
+    "description": "Trace function"
+  },
+  "MakeString": {
+    "prefix": "makestring",
+    "body": [
+      "MakeString(${1:DestinationString}, \"${2:FormatString: %s}\", ${3:variable});"
+    ],
+    "description": "MakeString function"
+  },
+  "Custom Function": {
+    "prefix": "function",
+    "body": [
+      "${1|Integer_Function,String_Function,Function|} ${2:FunctionName}(${3:INTEGER arg1})",
+      "{",
+      "\t${4:// code}",
+      "\treturn ${5:0};",
+      "}"
+    ],
+    "description": "Create a new custom function"
   }
 }
