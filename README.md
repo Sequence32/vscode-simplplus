@@ -4,7 +4,7 @@ Welcome to the ultimate modern development environment for Crestron SIMPL+. This
 
 ## Features
 
-- **Syntax Highlighting**: Full colorization for all SIMPL+ constructs, keywords, compiler directives (including `#ENCODING_ASCII`), events, and parameter properties.
+- **Syntax Highlighting**: Full colorization for all SIMPL+ constructs, keywords, compiler directives, events, and parameter properties.
 - **Snippets Library**: Quickly scaffold your code! Start typing keywords like `wait`, `delay`, `find`, `print`, `int`, `string` to auto-complete common structures.
 - **Built-in Compilation**: You can compile your modules right from your editor without opening SIMPL+.
 
