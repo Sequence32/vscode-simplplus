@@ -177,5 +177,99 @@
       "}"
     ],
     "description": "Create a new custom function"
+  },
+  "Delay": {
+    "prefix": "delay",
+    "body": [
+      "Delay(${1:100});"
+    ],
+    "description": "Delay execution for a specified number of hundredths of a second"
+  },
+  "Wait": {
+    "prefix": "wait",
+    "body": [
+      "WAIT(${1:100}, ${2:WaitName})",
+      "{",
+      "\t${3:// code}",
+      "}"
+    ],
+    "description": "Wait block for delayed execution"
+  },
+  "Print": {
+    "prefix": "print",
+    "body": [
+      "Print(\"${1:Message: %s}\\n\", ${2:variable});"
+    ],
+    "description": "Print function for console output"
+  },
+  "SetArray": {
+    "prefix": "setarray",
+    "body": [
+      "SetArray(${1:ArrayName}, ${2:Value});"
+    ],
+    "description": "Set all elements of an array to a specific value"
+  },
+  "Left": {
+    "prefix": "left",
+    "body": [
+      "Left(${1:String}, ${2:NumberOfCharacters})"
+    ],
+    "description": "Get characters from the left of a string"
+  },
+  "Right": {
+    "prefix": "right",
+    "body": [
+      "Right(${1:String}, ${2:NumberOfCharacters})"
+    ],
+    "description": "Get characters from the right of a string"
+  },
+  "Mid": {
+    "prefix": "mid",
+    "body": [
+      "Mid(${1:String}, ${2:StartPosition}, ${3:NumberOfCharacters})"
+    ],
+    "description": "Get characters from the middle of a string"
+  },
+  "Find": {
+    "prefix": "find",
+    "body": [
+      "Find(\"${1:SearchString}\", ${2:TargetString})"
+    ],
+    "description": "Find a substring within a string"
+  },
+  "Len": {
+    "prefix": "len",
+    "body": [
+      "Len(${1:String})"
+    ],
+    "description": "Get the length of a string"
+  },
+  "Gather": {
+    "prefix": "gather",
+    "body": [
+      "Gather(\"${1:Delimiter}\", ${2:SourceString})"
+    ],
+    "description": "Wait and gather data from a string until a delimiter is found"
+  },
+  "Integer Variable": {
+    "prefix": "int",
+    "body": [
+      "INTEGER ${1:variableName};"
+    ],
+    "description": "Declare an INTEGER variable"
+  },
+  "String Variable": {
+    "prefix": "string",
+    "body": [
+      "STRING ${1:variableName}[${2:255}];"
+    ],
+    "description": "Declare a STRING variable"
+  },
+  "Long Integer Variable": {
+    "prefix": "long",
+    "body": [
+      "LONG_INTEGER ${1:variableName};"
+    ],
+    "description": "Declare a LONG_INTEGER variable"
   }
 }

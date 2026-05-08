@@ -25,6 +25,9 @@
     },
     {
       "include": "#io-declarations"
+    },
+    {
+      "include": "#parameter-properties"
     }
   ],
   "repository": {
@@ -45,7 +48,7 @@
       "patterns": [
         {
           "name": "keyword.control.directive.simplplus",
-          "match": "(?i)^\\s*(#CATEGORY|#SYMBOL_NAME|#DEFAULT_VOLATILE|#DEFAULT_NONVOLATILE|#ENABLE_STACK_CHECKING|#ENABLE_TRACE|#PRINT_TO_TRACE|#USER_SIMPLSHARP_LIBRARY|#DEFINE_CONSTANT|#HELP_BEGIN|#HELP_END|#HINT|#ENABLE_DYNAMIC|#CRESTRON_LIBRARY|#IF_DEFINED|#IF_NOT_DEFINED|#ELSE|#ENDIF)\\b"
+          "match": "(?i)^\\s*(#CATEGORY|#SYMBOL_NAME|#DEFAULT_VOLATILE|#DEFAULT_NONVOLATILE|#ENABLE_STACK_CHECKING|#ENABLE_TRACE|#PRINT_TO_TRACE|#USER_SIMPLSHARP_LIBRARY|#DEFINE_CONSTANT|#HELP_BEGIN|#HELP_END|#HINT|#ENABLE_DYNAMIC|#CRESTRON_LIBRARY|#IF_DEFINED|#IF_NOT_DEFINED|#ELSE|#ENDIF|#BEGIN_PARAMETER_PROPERTIES|#END_PARAMETER_PROPERTIES)\\b"
         }
       ]
     },
@@ -119,7 +122,19 @@
       "patterns": [
         {
           "name": "storage.modifier.simplplus",
-          "match": "(?i)\\b(DIGITAL_INPUT|ANALOG_INPUT|STRING_INPUT|BUFFER_INPUT|DIGITAL_OUTPUT|ANALOG_OUTPUT|STRING_OUTPUT)\\b"
+          "match": "(?i)\\b(DIGITAL_INPUT|ANALOG_INPUT|STRING_INPUT|BUFFER_INPUT|DIGITAL_OUTPUT|ANALOG_OUTPUT|STRING_OUTPUT|INTEGER_PARAMETER|STRING_PARAMETER|LONG_INTEGER_PARAMETER|SIGNED_INTEGER_PARAMETER|SIGNED_LONG_INTEGER_PARAMETER)\\b"
+        }
+      ]
+    },
+    "parameter-properties": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.simplplus",
+          "match": "(?i)\\b(propValidUnits|propDefaultUnit|propDefaultValue|propShortDescription|propBounds|propList)\\b"
+        },
+        {
+          "name": "constant.language.simplplus",
+          "match": "(?i)\\b(unitString|unitDecimal|unitHex|unitPercent|unitTime|unitTicks)\\b"
         }
       ]
     }

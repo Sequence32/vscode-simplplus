@@ -4,6 +4,10 @@
   "description": "Language support for Crestron SIMPL+",
   "version": "1.0.0",
   "publisher": "antigravity",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/antigravity/vscode-simplplus.git"
+  },
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -11,7 +15,27 @@
     "Programming Languages",
     "Snippets"
   ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:simplplus",
+    "onCommand:simplplus.compile"
+  ],
   "contributes": {
+    "commands": [
+      {
+        "command": "simplplus.compile",
+        "title": "SIMPL+: Compile Module"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "simplplus.compile",
+          "when": "resourceExtname == .usp",
+          "group": "1_modification"
+        }
+      ]
+    },
     "languages": [
       {
         "id": "simplplus",

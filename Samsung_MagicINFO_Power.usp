@@ -1,0 +1,145 @@
+#SYMBOL_NAME "Samsung MagicINFO Control v2.0"
+#HINT "Controls Samsung display via MagicINFO Server REST API - Power/Input/Volume"
+#CATEGORY "46"
+#DEFAULT_VOLATILE
+#ENABLE_STACK_CHECKING
+#ENABLE_TRACE
+#ENCODING_ASCII
+
+#USER_SIMPLSHARP_LIBRARY "SamsungMagicInfo"
+
+DIGITAL_INPUT  _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_;
+DIGITAL_OUTPUT _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_, _SKIP_;
+
+DIGITAL_INPUT  PowerOn;
+DIGITAL_INPUT  PowerOff,    _SKIP_;
+DIGITAL_INPUT  InputHdmi1;
+DIGITAL_INPUT  InputHdmi2;
+DIGITAL_INPUT  InputHdmi3,  _SKIP_;
+DIGITAL_INPUT  VolumeUp;
+DIGITAL_INPUT  VolumeDown,  _SKIP_;
+DIGITAL_INPUT  MuteOn;
+DIGITAL_INPUT  MuteOff;
+DIGITAL_INPUT  MuteToggle,  _SKIP_;
+DIGITAL_INPUT  Poll;
+DIGITAL_INPUT  Initialize,  _SKIP_;
+
+ANALOG_INPUT   VolumeSet;
+
+DIGITAL_OUTPUT PowerIsOn_Fb;
+DIGITAL_OUTPUT PowerIsOff_Fb, _SKIP_;
+DIGITAL_OUTPUT InputHdmi1_Fb;
+DIGITAL_OUTPUT InputHdmi2_Fb;
+DIGITAL_OUTPUT InputHdmi3_Fb, _SKIP_;
+DIGITAL_OUTPUT MuteIsOn_Fb;
+DIGITAL_OUTPUT MuteIsOff_Fb,  _SKIP_;
+DIGITAL_OUTPUT IsOnline_Fb,   _SKIP_;
+DIGITAL_OUTPUT IsBusy_Fb,     _SKIP_;
+DIGITAL_OUTPUT _SKIP_,        _SKIP_;
+DIGITAL_OUTPUT _SKIP_;
+ANALOG_OUTPUT  Volume_Fb;
+
+STRING_OUTPUT  Status$,    _SKIP_;
+STRING_OUTPUT  DeviceInfo$;
+
+STRING_PARAMETER ServerIP[64];
+#BEGIN_PARAMETER_PROPERTIES ServerIP
+  propValidUnits = unitString;
+  propDefaultUnit = unitString;
+  propDefaultValue = "192.168.1.100";
+  propShortDescription = "MagicINFO Server IP Address";
+#END_PARAMETER_PROPERTIES
+
+INTEGER_PARAMETER ServerPort;
+#BEGIN_PARAMETER_PROPERTIES ServerPort
+  propValidUnits = unitDecimal;
+  propDefaultUnit = unitDecimal;
+  propDefaultValue = 7002d;
+  propShortDescription = "Server Port (7001=HTTP, 7002=HTTPS)";
+#END_PARAMETER_PROPERTIES
+
+STRING_PARAMETER Username[64];
+#BEGIN_PARAMETER_PROPERTIES Username
+  propValidUnits = unitString;
+  propDefaultUnit = unitString;
+  propDefaultValue = "admin";
+  propShortDescription = "MagicINFO Login Username";
+#END_PARAMETER_PROPERTIES
+
+STRING_PARAMETER Password[64];
+#BEGIN_PARAMETER_PROPERTIES Password
+  propValidUnits = unitString;
+  propDefaultUnit = unitString;
+  propDefaultValue = "";
+  propShortDescription = "MagicINFO Login Password";
+#END_PARAMETER_PROPERTIES
+
+STRING_PARAMETER DeviceID[128];
+#BEGIN_PARAMETER_PROPERTIES DeviceID
+  propValidUnits = unitString;
+  propDefaultUnit = unitString;
+  propDefaultValue = "";
+  propShortDescription = "Target Display Device ID from MagicINFO";
+#END_PARAMETER_PROPERTIES
+
+INTEGER_PARAMETER PollTime;
+#BEGIN_PARAMETER_PROPERTIES PollTime
+  propValidUnits = unitDecimal;
+  propDefaultUnit = unitDecimal;
+  propDefaultValue = 30d;
+  propShortDescription = "Auto-poll interval in seconds (0 = disabled)";
+#END_PARAMETER_PROPERTIES
+
+MagicInfoController controller;
+
+CALLBACK FUNCTION OnPowerOnFb(INTEGER state)  { PowerIsOn_Fb   = state; }
+CALLBACK FUNCTION OnPowerOffFb(INTEGER state) { PowerIsOff_Fb  = state; }
+CALLBACK FUNCTION OnOnlineFb(INTEGER state)   { IsOnline_Fb    = state; }
+CALLBACK FUNCTION OnBusyFb(INTEGER state)     { IsBusy_Fb      = state; }
+CALLBACK FUNCTION OnMuteOnFb(INTEGER state)   { MuteIsOn_Fb    = state; }
+CALLBACK FUNCTION OnMuteOffFb(INTEGER state)  { MuteIsOff_Fb   = state; }
+CALLBACK FUNCTION OnHdmi1Fb(INTEGER state)    { InputHdmi1_Fb  = state; }
+CALLBACK FUNCTION OnHdmi2Fb(INTEGER state)    { InputHdmi2_Fb  = state; }
+CALLBACK FUNCTION OnHdmi3Fb(INTEGER state)    { InputHdmi3_Fb  = state; }
+CALLBACK FUNCTION OnVolumeFb(INTEGER level)   { Volume_Fb      = level; }
+CALLBACK FUNCTION OnStatus(STRING msg)        { Status$        = msg;   }
+CALLBACK FUNCTION OnDeviceInfo(STRING info)   { DeviceInfo$    = info;  }
+
+PUSH PowerOn    { controller.PowerOn();    }
+PUSH PowerOff   { controller.PowerOff();   }
+PUSH InputHdmi1 { controller.InputHdmi1(); }
+PUSH InputHdmi2 { controller.InputHdmi2(); }
+PUSH InputHdmi3 { controller.InputHdmi3(); }
+PUSH VolumeUp   { controller.VolumeUp();   }
+PUSH VolumeDown { controller.VolumeDown(); }
+PUSH MuteOn     { controller.MuteOn();     }
+PUSH MuteOff    { controller.MuteOff();    }
+PUSH MuteToggle { controller.MuteToggle(); }
+PUSH Poll       { controller.PollStatus(); }
+
+CHANGE VolumeSet { controller.SetVolume(VolumeSet); }
+
+PUSH Initialize
+{
+    controller.Initialize();
+    controller.Configure(ServerIP, ServerPort, Username, Password, DeviceID, PollTime);
+}
+
+FUNCTION Main()
+{
+    WAITFORINITIALIZATIONCOMPLETE();
+    REGISTERDELEGATE(controller, PowerOnFeedback,    OnPowerOnFb);
+    REGISTERDELEGATE(controller, PowerOffFeedback,   OnPowerOffFb);
+    REGISTERDELEGATE(controller, OnlineFeedback,     OnOnlineFb);
+    REGISTERDELEGATE(controller, BusyFeedback,       OnBusyFb);
+    REGISTERDELEGATE(controller, MuteOnFeedback,     OnMuteOnFb);
+    REGISTERDELEGATE(controller, MuteOffFeedback,    OnMuteOffFb);
+    REGISTERDELEGATE(controller, InputHdmi1Feedback, OnHdmi1Fb);
+    REGISTERDELEGATE(controller, InputHdmi2Feedback, OnHdmi2Fb);
+    REGISTERDELEGATE(controller, InputHdmi3Feedback, OnHdmi3Fb);
+    REGISTERDELEGATE(controller, VolumeFeedback,     OnVolumeFb);
+    REGISTERDELEGATE(controller, StatusFeedback,     OnStatus);
+    REGISTERDELEGATE(controller, DeviceInfoFeedback, OnDeviceInfo);
+    DELAY(200);
+    controller.Configure(ServerIP, ServerPort, Username, Password, DeviceID, PollTime);
+}
