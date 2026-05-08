@@ -48,7 +48,7 @@
       "patterns": [
         {
           "name": "keyword.control.directive.simplplus",
-          "match": "(?i)^\\s*(#CATEGORY|#SYMBOL_NAME|#DEFAULT_VOLATILE|#DEFAULT_NONVOLATILE|#ENABLE_STACK_CHECKING|#ENABLE_TRACE|#PRINT_TO_TRACE|#USER_SIMPLSHARP_LIBRARY|#DEFINE_CONSTANT|#HELP_BEGIN|#HELP_END|#HINT|#ENABLE_DYNAMIC|#CRESTRON_LIBRARY|#IF_DEFINED|#IF_NOT_DEFINED|#ELSE|#ENDIF|#BEGIN_PARAMETER_PROPERTIES|#END_PARAMETER_PROPERTIES)\\b"
+          "match": "(?i)^\\s*(#CATEGORY|#SYMBOL_NAME|#DEFAULT_VOLATILE|#DEFAULT_NONVOLATILE|#ENABLE_STACK_CHECKING|#ENABLE_TRACE|#PRINT_TO_TRACE|#USER_SIMPLSHARP_LIBRARY|#DEFINE_CONSTANT|#HELP_BEGIN|#HELP_END|#HINT|#ENABLE_DYNAMIC|#CRESTRON_LIBRARY|#IF_DEFINED|#IF_NOT_DEFINED|#ELSE|#ENDIF|#BEGIN_PARAMETER_PROPERTIES|#END_PARAMETER_PROPERTIES|#ENCODING_ASCII|#ENCODING_UTF16|#ENCODING_INHERIT|#ENCODING)\\b"
         }
       ]
     },
@@ -56,7 +56,7 @@
       "patterns": [
         {
           "name": "keyword.control.simplplus",
-          "match": "(?i)\\b(if|else|while|do|until|for|switch|case|default|break|continue|return|goto|terminate|cswitch)\\b"
+          "match": "(?i)\\b(if|else|while|do|until|for|switch|case|default|break|continue|return|goto|terminate|cswitch|callback|delegate|_skip_)\\b"
         }
       ]
     },
@@ -98,7 +98,7 @@
       "patterns": [
         {
           "name": "support.function.simplplus",
-          "match": "(?i)\\b(MakeString|Print|Trace|Len|Mid|Right|Left|Chr|Atoi|AtoL|ItoA|LtoA|Find|ReverseFind|Remove|Gather|GetLastModifiedArrayIndex|GetNumArrayCols|GetNumArrayRows|ClearBuffer|SetString|Delay|PauseAll|ResumeAll|TerminateEvent|GenerateUserNotice|GenerateUserWarning|GenerateUserError|ResizeArray|IsArray|IsSignalDefined|IsSignalDefinedAndHasConnection)\\b"
+          "match": "(?i)\\b(MakeString|Print|Trace|Len|Mid|Right|Left|Chr|Atoi|AtoL|ItoA|LtoA|Find|ReverseFind|Remove|Gather|GetLastModifiedArrayIndex|GetNumArrayCols|GetNumArrayRows|ClearBuffer|SetString|Delay|PauseAll|ResumeAll|TerminateEvent|GenerateUserNotice|GenerateUserWarning|GenerateUserError|ResizeArray|IsArray|IsSignalDefined|IsSignalDefinedAndHasConnection|WaitForInitializationComplete|RegisterDelegate|RegisterEvent|UnregisterDelegate|UnregisterEvent)\\b"
         },
         {
           "name": "entity.name.function.simplplus",
